@@ -10,7 +10,19 @@ assert( isdigit("12a4") == False )
 swapcase
 capitalize
 es par
+Codigo:
+def isdigit(texto):
+    for c in texto:
+        if c not in "0123456789":
+            return False
+    return True
 
+assert( isdigit("1234") == True )
+assert( isdigit("abcd") == False )
+assert( isdigit("123a") == False )
+assert( isdigit("12a4") == False )
+Respuesta:
+isdigit('123a') = False
 
 2. count (1.5 puntos)
 Input: dos strings, el segundo es sólo un caracter
@@ -22,7 +34,25 @@ assert( count("hola mundo","r") == 0 )
 assert( count("hola mundo","!") == 0 )
 assert( count("hola mundo","") == 0 )
 assert( count("","A") == 0 )
+Codigo:
+def count(texto, caracter):
+    total = 0
+    for c in texto:
+        if c == caracter:
+            total += 1
+    return total
 
+assert( count("hola mundo","o") == 2 )
+assert( count("hola mundo","h") == 1 )
+assert( count("hola mundo"," ") == 1 )
+assert( count("hola mundo","r") == 0 )
+assert( count("hola mundo","!") == 0 )
+assert( count("hola mundo","") == 0 )
+assert( count("","A") == 0 )
+
+print("count('hola mundo', 'o') =", count("hola mundo", "o"))
+Respuesta:
+count('hola mundo', 'o') = 2
 
 3. replace (1.5 puntos)
 Input: tres strings, el segundo y tercero sólo son un caracter
@@ -32,7 +62,25 @@ assert( replace("hola","o","O") == "hOla" )
 assert( replace("hola","","H") == "hola" )
 assert( replace("hola","h","") == "ola" )
 assert( replace("holah","h","") == "ola" )
+Codigo:
+def replace(texto, viejo, nuevo):
+    resultado = ""
+    for c in texto:
+        if c == viejo:
+            resultado += nuevo
+        else:
+            resultado += c
+    return resultado
 
+assert( replace("hola","h","H") == "Hola" )
+assert( replace("hola","o","O") == "hOla" )
+assert( replace("hola","","H") == "hola" )
+assert( replace("hola","h","") == "ola" )
+assert( replace("holah","h","") == "ola" )
+
+print("replace('hola', 'h', 'H') =", replace("hola", "h", "H"))
+Respuesta:
+replace('hola', 'h', 'H') = Hola
 
 4. modulo (1.5 puntos)
 Input: tres números a, b
@@ -42,7 +90,19 @@ assert( modulo(2,3) == 2 )
 assert( modulo(2,1) == 0 )
 assert( modulo(-2,2) == 0 )
 assert( modulo(7,3) == 1 )
+Codigo:
+def modulo(a, b):
+    return a % b
 
+assert( modulo(2,2) == 0 )
+assert( modulo(2,3) == 2 )
+assert( modulo(2,1) == 0 )
+assert( modulo(-2,2) == 0 )
+assert( modulo(7,3) == 1 )
+
+print("modulo(7, 3) =", modulo(7, 3))
+Respuesta:
+modulo(7, 3) = 1
 
 5. complemento (1.5 puntos)
 Input: una string de una secuencia genómica
@@ -54,7 +114,31 @@ assert( complemento("C") == "G" )
 assert( complemento("AAAA") == "TTTT" )
 assert( complemento("ATGC") == "TACG" )
 assert( complemento("") == "" )
+Codigo:
+def complemento(secuencia):
+    resultado = ""
+    for base in secuencia:
+        if base == "A":
+            resultado += "T"
+        elif base == "T":
+            resultado += "A"
+        elif base == "G":
+            resultado += "C"
+        elif base == "C":
+            resultado += "G"
+    return resultado
 
+assert( complemento("A") == "T" )
+assert( complemento("T") == "A" )
+assert( complemento("G") == "C" )
+assert( complemento("C") == "G" )
+assert( complemento("AAAA") == "TTTT" )
+assert( complemento("ATGC") == "TACG" )
+assert( complemento("") == "" )
+
+print("complemento('ATGC') =", complemento("ATGC"))
+Respuesta:
+complemento('ATGC') = TACG
 
 6. GCcontent (2.5 puntos)
 Input: un string con una secuencia de ADN
@@ -64,5 +148,22 @@ assert( GCcontent("") == 0 )
 assert( GCcontent("AAAA") == 0 )
 assert( GCcontent("ATgc") == .5 )
 assert( GCcontent("GGCC") == 1 )
+Codigo:
+def GCcontent(secuencia):
+    if len(secuencia) == 0:
+        return 0
+    total = 0
+    for base in secuencia:
+        if base in "GCgc":
+            total += 1
+    return total / len(secuencia)
 
+assert( GCcontent("ATGC") == .5 )
+assert( GCcontent("") == 0 )
+assert( GCcontent("AAAA") == 0 )
+assert( GCcontent("ATgc") == .5 )
+assert( GCcontent("GGCC") == 1 )
 
+print("GCcontent('ATGC') =", GCcontent("ATGC"))
+Respuesta:
+GCcontent('ATGC') = 0.5
